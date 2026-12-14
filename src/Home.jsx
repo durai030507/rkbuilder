@@ -371,9 +371,9 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        {/* Full-Viewport First Screen Hero With Identical Spacing Across All Slides */}
+        {/* Full-Viewport Hero Section With Tight, Gap-Free Mobile Layout Across All Slides */}
         <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden flex flex-col">
-          <div className="relative min-h-[calc(100dvh-4.25rem)] sm:min-h-[calc(100dvh-4rem)] flex flex-col justify-between">
+          <div className="relative min-h-[calc(100dvh-4.25rem)] sm:min-h-[calc(100dvh-4rem)] flex flex-col justify-start sm:justify-between">
             <img
               src={hero.image}
               alt="Contemporary residence built by RK Builder MNT"
@@ -381,7 +381,7 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-obsidian via-obsidian/90 to-dark-surface-container-low/85" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3.5 pb-4 sm:py-8 lg:py-10 w-full flex-1 flex flex-col justify-between gap-3 sm:gap-6">
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-4 sm:py-8 lg:py-10 w-full flex flex-col justify-start sm:justify-between sm:flex-1 gap-3 sm:gap-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-start lg:items-end">
                 <div className="lg:col-span-8 flex flex-col gap-2 sm:gap-4">
                   <div className="inline-flex flex-wrap items-center gap-2">
@@ -459,8 +459,8 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Integrated Hero Highlight Bar Anchored at Bottom of First Screen */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 pt-2.5 sm:pt-3 border-t border-champagne-gold/25">
+              {/* Integrated Hero Highlight Cards Directly Below Slide Bar With Zero Extra Gap */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-champagne-gold/25">
                 <div className="rounded-sm bg-dark-surface-container/90 border border-emerald-400/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
                   <span className="material-symbols-outlined text-emerald-300 text-lg sm:text-xl shrink-0" aria-hidden="true">
                     verified
