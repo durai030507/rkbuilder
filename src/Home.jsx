@@ -153,7 +153,6 @@ export default function Home() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState("");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(
@@ -248,16 +247,16 @@ export default function Home() {
       {/* Single-Row Top Bar + Always-Visible Mobile Nav Strip */}
       <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-dark-outline-variant text-warm-ivory shadow-md">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-14 sm:h-16 py-1.5 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
-          <a href="#home" className="group flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <a href="#home" className="group flex items-center gap-2 sm:gap-2.5 shrink-0">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold transition-colors shrink-0">
               <RkMonogramLogo />
             </div>
-            <div className="leading-tight min-w-0">
-              <span className="font-headline text-xs sm:text-base text-warm-ivory group-hover:text-champagne-gold block truncate transition-colors">
+            <div className="leading-tight">
+              <span className="font-headline text-xs sm:text-base text-warm-ivory group-hover:text-champagne-gold block whitespace-nowrap transition-colors">
                 RK BUILDER
               </span>
-              <span className="font-label text-[9px] sm:text-[10px] text-champagne-gold/90 block truncate">
-                MNT, CHENNAI · C.M. RAJA
+              <span className="font-label text-[9px] sm:text-[10px] text-champagne-gold/90 block whitespace-nowrap">
+                MNT,CHENNAI-CM.RAJA
               </span>
             </div>
           </a>
@@ -277,7 +276,7 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href={`tel:+${PHONE1}`}
               className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant hover:border-champagne-gold font-label text-[10px] sm:text-xs text-warm-ivory hover:text-champagne-gold tabular-nums whitespace-nowrap transition-colors"
@@ -302,7 +301,7 @@ export default function Home() {
               href={`https://wa.me/${ENQUIRY_WA}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-sm bg-emblem-green text-on-success font-label text-[10px] sm:text-xs hover:brightness-110 whitespace-nowrap transition-all"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-sm bg-emblem-green text-on-success font-label text-[10px] sm:text-xs hover:brightness-110 whitespace-nowrap transition-all"
             >
               <span className="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">
                 chat
@@ -316,18 +315,6 @@ export default function Home() {
             >
               Get a Quote
             </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle quick contact menu"
-              aria-expanded={mobileMenuOpen}
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm border border-dark-outline-variant bg-dark-surface-container text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors"
-            >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                {mobileMenuOpen ? "close" : "more_vert"}
-              </span>
-            </button>
           </div>
         </div>
 
@@ -346,39 +333,12 @@ export default function Home() {
             </a>
           ))}
         </nav>
-
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-dark-outline-variant bg-obsidian px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="text-champagne-gold font-label">
-              MNT, Chennai · C.M. Raja
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={`tel:+${PHONE2}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-label text-xs text-warm-ivory tabular-nums"
-              >
-                <span className="material-symbols-outlined text-[14px] text-champagne-gold" aria-hidden="true">
-                  call
-                </span>
-                <span>8248328996</span>
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center px-3 py-1 rounded-sm bg-champagne-gold text-obsidian font-label text-xs"
-              >
-                Get a Quote
-              </a>
-            </div>
-          </div>
-        )}
       </header>
 
       <main className="flex-1">
-        {/* Hero Section with Compact Top Spacing */}
+        {/* Hero Section Sized to First Screen */}
         <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden">
-          <div className="relative flex items-center">
+          <div className="relative min-h-[calc(100dvh-5.5rem)] sm:min-h-0 flex items-center">
             <img
               key={hero.image}
               src={hero.image}
@@ -387,10 +347,10 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/35" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-10 lg:py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-              <div className="lg:col-span-8 flex flex-col gap-4 sm:gap-5">
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-9 lg:py-11 w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-end">
+              <div className="lg:col-span-8 flex flex-col gap-3 sm:gap-4">
                 <div className="inline-flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-champagne-gold text-light-on-primary-container font-label text-[11px] sm:text-label-sm">
+                  <span className="px-3 py-1 rounded-full bg-champagne-gold text-light-on-primary-container font-label text-[10px] sm:text-label-sm">
                     RK BUILDER · MNT, CHENNAI · OWNER C.M. RAJA
                   </span>
                 </div>
@@ -399,14 +359,14 @@ export default function Home() {
                   {hero.title}
                 </h1>
 
-                <p className="font-body text-body-md sm:text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
+                <p className="font-body text-body-sm sm:text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
                   {hero.subtitle}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
                   <a
                     href="#projects"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-champagne-gold text-light-on-primary-container font-label text-label-lg hover:bg-dark-primary transition-colors duration-state-change"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-sm bg-champagne-gold text-light-on-primary-container font-label text-xs sm:text-label-lg hover:bg-dark-primary transition-colors duration-state-change"
                   >
                     <span>Explore Projects</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -415,27 +375,27 @@ export default function Home() {
                   </a>
                   <a
                     href="#contact"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm border border-dark-outline bg-dark-surface-container-low text-warm-ivory font-label text-label-lg hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
+                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-sm border border-dark-outline bg-dark-surface-container-low text-warm-ivory font-label text-xs sm:text-label-lg hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
                   >
                     <span>Request Callback</span>
                   </a>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-3 border-t border-dark-outline-variant max-w-2xl">
-                  <div className="flex items-center gap-2 text-body-sm text-dark-on-surface-variant">
-                    <span className="material-symbols-outlined text-champagne-gold text-title-md" aria-hidden="true">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-6 pt-2.5 border-t border-dark-outline-variant max-w-2xl">
+                  <div className="flex items-center gap-1.5 text-xs sm:text-body-sm text-dark-on-surface-variant">
+                    <span className="material-symbols-outlined text-champagne-gold text-base sm:text-title-md" aria-hidden="true">
                       verified
                     </span>
                     <span>0% Commission Deals</span>
                   </div>
-                  <div className="flex items-center gap-2 text-body-sm text-dark-on-surface-variant">
-                    <span className="material-symbols-outlined text-champagne-gold text-title-md" aria-hidden="true">
+                  <div className="flex items-center gap-1.5 text-xs sm:text-body-sm text-dark-on-surface-variant">
+                    <span className="material-symbols-outlined text-champagne-gold text-base sm:text-title-md" aria-hidden="true">
                       account_balance
                     </span>
                     <span>Bank Loan Arranged</span>
                   </div>
-                  <div className="flex items-center gap-2 text-body-sm text-dark-on-surface-variant tabular-nums">
-                    <span className="material-symbols-outlined text-champagne-gold text-title-md" aria-hidden="true">
+                  <div className="flex items-center gap-1.5 text-xs sm:text-body-sm text-dark-on-surface-variant tabular-nums">
+                    <span className="material-symbols-outlined text-champagne-gold text-base sm:text-title-md" aria-hidden="true">
                       call
                     </span>
                     <span>9361162888 / 8248328996</span>
@@ -443,8 +403,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 flex lg:flex-col items-center lg:items-end justify-between gap-3">
-                <div className="bg-dark-surface-container border border-dark-outline-variant rounded-md p-4 w-full max-w-xs flex flex-col gap-2.5">
+              <div className="lg:col-span-4 flex lg:flex-col items-center lg:items-end justify-between gap-2">
+                <div className="bg-dark-surface-container border border-dark-outline-variant rounded-md p-3.5 sm:p-4 w-full max-w-xs flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <span className="font-label text-label-sm text-champagne-gold tabular-nums">
                       0{heroIndex + 1} / 03
@@ -458,7 +418,7 @@ export default function Home() {
                           )
                         }
                         aria-label="Previous slide"
-                        className="w-8 h-8 rounded-full border border-dark-outline-variant flex items-center justify-center text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-dark-outline-variant flex items-center justify-center text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
                       >
                         <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                           chevron_left
@@ -470,7 +430,7 @@ export default function Home() {
                           setHeroIndex((heroIndex + 1) % HERO_SLIDES.length)
                         }
                         aria-label="Next slide"
-                        className="w-8 h-8 rounded-full border border-dark-outline-variant flex items-center justify-center text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-dark-outline-variant flex items-center justify-center text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
                       >
                         <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                           chevron_right
@@ -478,7 +438,7 @@ export default function Home() {
                       </button>
                     </div>
                   </div>
-                  <p className="font-body text-body-sm text-dark-on-surface-variant">
+                  <p className="font-body text-xs sm:text-body-sm text-dark-on-surface-variant">
                     {hero.caption}
                   </p>
                 </div>
