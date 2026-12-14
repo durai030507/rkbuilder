@@ -71,6 +71,15 @@ const PROJECTS = [
   },
 ];
 
+const NAV_LINKS = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#projects", label: "Projects" },
+  { href: "#latest-updates", label: "Latest Updates" },
+  { href: "#contact", label: "Contact" },
+];
+
 const INITIAL_FORM = {
   name: "",
   phone: "",
@@ -78,6 +87,60 @@ const INITIAL_FORM = {
   budget: "Under ₹20 Lakhs (Bank Loan Needed)",
   message: "",
 };
+
+function RkMonogramLogo() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="w-8 h-8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M8 28L32 9L56 28"
+        stroke="#C8A96E"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14 27L32 13L43 21.5"
+        stroke="#D96B27"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="41" y="13" width="5" height="8" stroke="#C8A96E" strokeWidth="2.2" />
+      <path
+        d="M7 55H57"
+        stroke="#C8A96E"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M15 54V29H26.5C31.2 29 34 31.4 34 35.4C34 39.1 31.5 41.3 27.6 41.8L35 54H29.6L23.2 42.3H19.6V54H15ZM19.6 38.6H26.2C28.4 38.6 29.8 37.4 29.8 35.4C29.8 33.5 28.4 32.4 26.2 32.4H19.6V38.6Z"
+        fill="#C8A96E"
+      />
+      <path
+        d="M18.5 54V31.5H26.2C29.3 31.5 31.2 33.1 31.2 35.5C31.2 37.8 29.4 39.2 26.5 39.5"
+        stroke="#D96B27"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M37.5 54V29H42V40.8L51.8 29H57.4L46.8 41.2L57.8 54H52.1L42 42.2V54H37.5Z"
+        fill="#C8A96E"
+      />
+      <path
+        d="M44.5 41.4L54.8 30.8"
+        stroke="#D96B27"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export default function Home() {
   const [heroIndex, setHeroIndex] = useState(0);
@@ -180,50 +243,34 @@ export default function Home() {
   const inputCls =
     "w-full rounded-sm border border-dark-outline-variant bg-dark-surface-container px-3.5 py-2.5 text-warm-ivory placeholder:text-dark-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold outline-none";
 
+  const navBtnCls =
+    "group relative shrink-0 inline-flex items-center px-3.5 py-1.5 rounded-sm font-label text-label-sm lg:text-label-lg text-warm-ivory/90 border border-transparent hover:text-champagne-gold hover:bg-dark-surface-container hover:border-champagne-gold/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-out";
+
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
-      {/* Sticky Header: Brand + Nav on top, Phone + WhatsApp below on mobile */}
-      <header className="sticky top-0 z-40 w-full flex flex-col border-b border-light-outline-variant bg-light-surface shadow-sm">
-        {/* 1. Brand + Get a Quote + Mobile Menu Toggle */}
-        <div className="w-full bg-light-surface">
+      {/* Multi-Layer Sticky Header: 1. Brand Layer, 2. Nav Button Layer, 3. Direct Contact Strip */}
+      <header className="sticky top-0 z-40 w-full flex flex-col border-b border-dark-outline-variant bg-obsidian shadow-md">
+        {/* Layer 1: Brand + Quote CTA + Mobile Drawer Trigger */}
+        <div className="w-full bg-obsidian text-warm-ivory">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <a href="#home" className="flex items-center gap-3 min-w-0">
-              <div
-                className="w-10 h-10 rounded-sm bg-obsidian flex items-center justify-center border border-champagne-gold shrink-0"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 40 40" className="w-6 h-6" fill="none">
-                  <path
-                    d="M6 20L20 8L34 20"
-                    stroke="#D96B27"
-                    strokeWidth="2.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M11 19V31H29V19"
-                    stroke="#1F6E43"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <rect x="17.5" y="22" width="5" height="9" fill="#C8A96E" />
-                </svg>
+            <a href="#home" className="group flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold group-hover:scale-[1.03] transition-all duration-200 shrink-0">
+                <RkMonogramLogo />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-headline text-headline-sm text-light-on-surface tracking-tight truncate">
+                <span className="font-headline text-headline-sm text-warm-ivory group-hover:text-champagne-gold tracking-tight truncate transition-colors duration-200">
                   RK BUILDER
                 </span>
-                <span className="font-label text-label-sm text-light-on-surface-variant truncate">
+                <span className="font-label text-label-sm text-champagne-gold/90 truncate">
                   MNT, CHENNAI · C.M. RAJA
                 </span>
               </div>
             </a>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center px-3.5 py-2 rounded-sm bg-obsidian text-warm-ivory font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-champagne-gold text-obsidian font-label text-label-lg hover:bg-dark-primary hover:text-warm-ivory hover:-translate-y-0.5 active:translate-y-0 shadow-sm transition-all duration-200"
               >
                 <span>Get a Quote</span>
               </a>
@@ -232,7 +279,7 @@ export default function Home() {
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-dark-outline-variant bg-dark-surface-container text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-all duration-200"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   {mobileMenuOpen ? "close" : "menu"}
@@ -242,122 +289,66 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 2. Navigation Bar */}
-        <div className="w-full border-t border-light-outline-variant bg-light-surface-container-low lg:bg-light-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 lg:py-2.5 flex items-center justify-start lg:justify-center gap-4 sm:gap-7 overflow-x-auto">
-            <a
-              href="#home"
-              className="shrink-0 font-label text-label-sm lg:text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-            >
-              Home
-            </a>
-            <a
-              href="#about"
-              className="shrink-0 font-label text-label-sm lg:text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              About
-            </a>
-            <a
-              href="#services"
-              className="shrink-0 font-label text-label-sm lg:text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              Services
-            </a>
-            <a
-              href="#projects"
-              className="shrink-0 font-label text-label-sm lg:text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              Projects
-            </a>
-            <a
-              href="#latest-updates"
-              className="shrink-0 font-label text-label-sm lg:text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              Latest Updates
-            </a>
-            <a
-              href="#contact"
-              className="shrink-0 font-label text-label-sm lg:text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              Contact
-            </a>
+        {/* Layer 2: Elevated Navigation Pill / Button Bar */}
+        <div className="w-full border-t border-dark-outline-variant/80 bg-dark-surface-container-low">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-start lg:justify-center gap-2 sm:gap-3 overflow-x-auto">
+            {NAV_LINKS.map((item) => (
+              <a key={item.href} href={item.href} className={navBtnCls}>
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3 right-3 bottom-0.5 h-0.5 scale-x-0 group-hover:scale-x-100 bg-champagne-gold transition-transform duration-200 origin-center"
+                />
+              </a>
+            ))}
           </div>
 
           {mobileMenuOpen && (
             <nav
               aria-label="Mobile navigation"
-              className="lg:hidden border-t border-light-outline-variant bg-light-surface px-4 py-2 flex flex-col"
+              className="lg:hidden border-t border-dark-outline-variant bg-obsidian px-4 py-3 flex flex-col gap-1.5"
             >
-              <a
-                href="#home"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary"
-              >
-                Home
-              </a>
-              <a
-                href="#about"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary"
-              >
-                About
-              </a>
-              <a
-                href="#services"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary"
-              >
-                Services
-              </a>
-              <a
-                href="#projects"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary"
-              >
-                Projects
-              </a>
-              <a
-                href="#latest-updates"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary"
-              >
-                Latest Updates
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary"
-              >
-                Contact
-              </a>
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-sm font-label text-label-lg text-warm-ivory hover:text-champagne-gold hover:bg-dark-surface-container border border-transparent hover:border-champagne-gold/30 transition-all duration-200"
+                >
+                  <span>{item.label}</span>
+                  <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
+                    chevron_right
+                  </span>
+                </a>
+              ))}
             </nav>
           )}
         </div>
 
-        {/* 3. Phone Numbers & WhatsApp Bar (below RK BUILDER + Nav on mobile) */}
-        <div className="w-full bg-obsidian text-warm-ivory border-t border-dark-outline-variant">
+        {/* Layer 3: Contact & Quick Action Strip (below Brand + Nav on mobile) */}
+        <div className="w-full bg-light-surface-container-low text-light-on-surface border-t border-light-outline-variant">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-            <div className="hidden lg:flex items-center gap-6">
-              <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-champagne-gold">
-                <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
+            <div className="hidden lg:flex items-center gap-5">
+              <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+                <span className="material-symbols-outlined text-body-md text-emblem-orange" aria-hidden="true">
                   location_on
                 </span>
                 <span>MNT, Chennai</span>
               </span>
-              <span className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-primary font-label text-label-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-emblem-green font-label text-label-sm">
                 0% Commission &amp; Bank Loan Arranged
               </span>
             </div>
 
-            <div className="w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-4">
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <a
                   href={`https://wa.me/${PHONE1}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-label text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change tabular-nums"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary transition-colors duration-200 tabular-nums"
                 >
-                  <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
+                  <span className="material-symbols-outlined text-body-md text-emblem-orange" aria-hidden="true">
                     call
                   </span>
                   <span>+91 93611 62888</span>
@@ -366,9 +357,9 @@ export default function Home() {
                   href={`https://wa.me/${PHONE2}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-label text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change tabular-nums"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary transition-colors duration-200 tabular-nums"
                 >
-                  <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
+                  <span className="material-symbols-outlined text-body-md text-emblem-orange" aria-hidden="true">
                     call
                   </span>
                   <span>+91 82483 28996</span>
@@ -379,7 +370,7 @@ export default function Home() {
                 href={`https://wa.me/${ENQUIRY_WA}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-emblem-green text-on-success font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-sm bg-emblem-green text-on-success font-label text-label-sm hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
               >
                 <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
                   chat
