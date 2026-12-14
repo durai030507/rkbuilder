@@ -371,7 +371,7 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        {/* Full-Screen Hero Section With Larger Text & Tight Spacing */}
+        {/* Full-Screen Hero Section With Larger Cards & Tight Spacing */}
         <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden flex flex-col">
           <div className="relative min-h-[calc(100dvh-4.25rem)] sm:min-h-[calc(100dvh-4rem)] flex flex-col justify-start sm:justify-between">
             <img
@@ -418,9 +418,9 @@ export default function Home() {
                 </div>
 
                 <div className="lg:col-span-4 flex lg:flex-col items-stretch lg:items-end justify-between">
-                  <div className="bg-dark-surface-container/95 border border-champagne-gold/45 rounded-md p-2.5 sm:p-4 w-full lg:max-w-xs flex flex-col gap-1 sm:gap-2.5 shadow-lg">
+                  <div className="bg-dark-surface-container/95 border border-champagne-gold/45 rounded-md p-4 sm:p-5 w-full lg:max-w-sm flex flex-col gap-2 sm:gap-3 shadow-lg">
                     <div className="flex items-center justify-between">
-                      <span className="font-label text-xs sm:text-sm font-semibold text-champagne-gold tabular-nums">
+                      <span className="font-label text-sm sm:text-base font-semibold text-champagne-gold tabular-nums">
                         SLIDE 0{heroIndex + 1} / 03
                       </span>
                       <div className="flex items-center gap-2">
@@ -432,9 +432,9 @@ export default function Home() {
                             )
                           }
                           aria-label="Previous slide"
-                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-champagne-gold/40 bg-obsidian/80 flex items-center justify-center text-champagne-gold hover:bg-champagne-gold hover:text-obsidian transition-colors"
+                          className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-champagne-gold/40 bg-obsidian/80 flex items-center justify-center text-champagne-gold hover:bg-champagne-gold hover:text-obsidian transition-colors"
                         >
-                          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                             chevron_left
                           </span>
                         </button>
@@ -444,29 +444,29 @@ export default function Home() {
                             setHeroIndex((heroIndex + 1) % HERO_SLIDES.length)
                           }
                           aria-label="Next slide"
-                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-champagne-gold/40 bg-obsidian/80 flex items-center justify-center text-champagne-gold hover:bg-champagne-gold hover:text-obsidian transition-colors"
+                          className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-champagne-gold/40 bg-obsidian/80 flex items-center justify-center text-champagne-gold hover:bg-champagne-gold hover:text-obsidian transition-colors"
                         >
-                          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                             chevron_right
                           </span>
                         </button>
                       </div>
                     </div>
-                    <p className="font-body text-sm sm:text-base font-medium text-warm-ivory line-clamp-1 sm:line-clamp-none">
+                    <p className="font-body text-sm sm:text-base font-medium text-warm-ivory">
                       {hero.caption}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Tightly Grouped Hero Highlight Cards Directly Below Slide Switcher */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-champagne-gold/25">
-                <div className="rounded-sm bg-dark-surface-container/90 border border-emerald-400/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
-                  <span className="material-symbols-outlined text-emerald-300 text-xl sm:text-2xl shrink-0" aria-hidden="true">
+              {/* Larger Hero Highlight Cards Directly Below Slide Switcher With Tight Spacing */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-2 sm:pt-3 border-t border-champagne-gold/25">
+                <div className="rounded-sm bg-dark-surface-container/90 border border-emerald-400/30 px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-3.5">
+                  <span className="material-symbols-outlined text-emerald-300 text-2xl sm:text-3xl shrink-0" aria-hidden="true">
                     verified
                   </span>
                   <div>
-                    <p className="font-label text-xs sm:text-sm font-semibold text-emerald-300">
+                    <p className="font-label text-sm sm:text-base font-semibold text-emerald-300">
                       0% Commission Deals
                     </p>
                     <p className="font-body text-xs sm:text-sm text-warm-ivory/90">
@@ -475,12 +475,12 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="rounded-sm bg-dark-surface-container/90 border border-champagne-gold/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
-                  <span className="material-symbols-outlined text-champagne-gold text-xl sm:text-2xl shrink-0" aria-hidden="true">
+                <div className="rounded-sm bg-dark-surface-container/90 border border-champagne-gold/30 px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-3.5">
+                  <span className="material-symbols-outlined text-champagne-gold text-2xl sm:text-3xl shrink-0" aria-hidden="true">
                     account_balance
                   </span>
                   <div>
-                    <p className="font-label text-xs sm:text-sm font-semibold text-champagne-gold">
+                    <p className="font-label text-sm sm:text-base font-semibold text-champagne-gold">
                       Bank Loan Arranged
                     </p>
                     <p className="font-body text-xs sm:text-sm text-warm-ivory/90">
@@ -489,12 +489,12 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="rounded-sm bg-dark-surface-container/90 border border-orange-400/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
-                  <span className="material-symbols-outlined text-orange-300 text-xl sm:text-2xl shrink-0" aria-hidden="true">
+                <div className="rounded-sm bg-dark-surface-container/90 border border-orange-400/30 px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-3.5">
+                  <span className="material-symbols-outlined text-orange-300 text-2xl sm:text-3xl shrink-0" aria-hidden="true">
                     call
                   </span>
                   <div>
-                    <p className="font-label text-xs sm:text-sm font-semibold text-orange-300 tabular-nums">
+                    <p className="font-label text-sm sm:text-base font-semibold text-orange-300 tabular-nums">
                       9361162888 / 8248328996
                     </p>
                     <p className="font-body text-xs sm:text-sm text-warm-ivory/90">
