@@ -76,7 +76,7 @@ const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
   { href: "#projects", label: "Projects" },
-  { href: "#latest-updates", label: "Latest Updates" },
+  { href: "#latest-updates", label: "Updates" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -92,7 +92,7 @@ function RkMonogramLogo() {
   return (
     <svg
       viewBox="0 0 64 64"
-      className="w-8 h-8"
+      className="w-7 h-7"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -243,138 +243,133 @@ export default function Home() {
   const inputCls =
     "w-full rounded-sm border border-dark-outline-variant bg-dark-surface-container px-3.5 py-2.5 text-warm-ivory placeholder:text-dark-outline focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold outline-none";
 
-  const navBtnCls =
-    "group relative shrink-0 inline-flex items-center px-3.5 py-1.5 rounded-sm font-label text-label-sm lg:text-label-lg text-warm-ivory/90 border border-transparent hover:text-champagne-gold hover:bg-dark-surface-container hover:border-champagne-gold/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-out";
-
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
-      {/* Multi-Layer Sticky Header: 1. Brand Layer, 2. Nav Button Layer, 3. Single-Line Contact Strip */}
-      <header className="sticky top-0 z-40 w-full flex flex-col border-b border-dark-outline-variant bg-obsidian shadow-md">
-        {/* Layer 1: Brand + Quote CTA + Mobile Drawer Trigger */}
-        <div className="w-full bg-obsidian text-warm-ivory">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <a href="#home" className="group flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold group-hover:scale-[1.03] transition-all duration-200 shrink-0">
-                <RkMonogramLogo />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-headline text-headline-sm text-warm-ivory group-hover:text-champagne-gold tracking-tight truncate transition-colors duration-200">
-                  RK BUILDER
-                </span>
-                <span className="font-label text-label-sm text-champagne-gold/90 truncate">
-                  MNT, CHENNAI · C.M. RAJA
-                </span>
-              </div>
-            </a>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-champagne-gold text-obsidian font-label text-label-lg hover:bg-dark-primary hover:text-warm-ivory hover:-translate-y-0.5 active:translate-y-0 shadow-sm transition-all duration-200"
-              >
-                <span>Get a Quote</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-dark-outline-variant bg-dark-surface-container text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-all duration-200"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  {mobileMenuOpen ? "close" : "menu"}
-                </span>
-              </button>
+      {/* Single-Row Top Navigation Bar */}
+      <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-dark-outline-variant text-warm-ivory shadow-md">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <a href="#home" className="group flex items-center gap-2.5 shrink-0">
+            <div className="w-9 h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold transition-colors">
+              <RkMonogramLogo />
             </div>
-          </div>
-        </div>
+            <div className="leading-tight">
+              <span className="font-headline text-sm sm:text-base text-warm-ivory group-hover:text-champagne-gold block transition-colors">
+                RK BUILDER
+              </span>
+              <span className="font-label text-[10px] text-champagne-gold/90 hidden sm:block">
+                MNT, CHENNAI · C.M. RAJA
+              </span>
+            </div>
+          </a>
 
-        {/* Layer 2: Elevated Navigation Pill / Button Bar */}
-        <div className="w-full border-t border-dark-outline-variant/80 bg-dark-surface-container-low">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-start lg:justify-center gap-2 sm:gap-3 overflow-x-auto">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden xl:flex items-center gap-1"
+          >
             {NAV_LINKS.map((item) => (
-              <a key={item.href} href={item.href} className={navBtnCls}>
-                <span>{item.label}</span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-3 right-3 bottom-0.5 h-0.5 scale-x-0 group-hover:scale-x-100 bg-champagne-gold transition-transform duration-200 origin-center"
-                />
+              <a
+                key={item.href}
+                href={item.href}
+                className="px-3 py-1.5 rounded-sm font-label text-label-sm text-warm-ivory/90 hover:text-champagne-gold hover:bg-dark-surface-container transition-colors whitespace-nowrap"
+              >
+                {item.label}
               </a>
             ))}
-          </div>
+          </nav>
 
-          {mobileMenuOpen && (
-            <nav
-              aria-label="Mobile navigation"
-              className="lg:hidden border-t border-dark-outline-variant bg-obsidian px-4 py-3 flex flex-col gap-1.5"
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href={`tel:+${PHONE1}`}
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant hover:border-champagne-gold font-label text-[11px] sm:text-xs text-warm-ivory hover:text-champagne-gold tabular-nums whitespace-nowrap transition-colors"
             >
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-sm font-label text-label-lg text-warm-ivory hover:text-champagne-gold hover:bg-dark-surface-container border border-transparent hover:border-champagne-gold/30 transition-all duration-200"
-                >
-                  <span>{item.label}</span>
-                  <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
-                    chevron_right
-                  </span>
-                </a>
-              ))}
-            </nav>
-          )}
+              <span className="material-symbols-outlined text-[14px] text-champagne-gold" aria-hidden="true">
+                call
+              </span>
+              <span>9361162888</span>
+            </a>
+
+            <a
+              href={`tel:+${PHONE2}`}
+              className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant hover:border-champagne-gold font-label text-xs text-warm-ivory hover:text-champagne-gold tabular-nums whitespace-nowrap transition-colors"
+            >
+              <span className="material-symbols-outlined text-[14px] text-champagne-gold" aria-hidden="true">
+                call
+              </span>
+              <span>8248328996</span>
+            </a>
+
+            <a
+              href={`https://wa.me/${ENQUIRY_WA}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-sm bg-emblem-green text-on-success font-label text-[11px] sm:text-xs hover:brightness-110 whitespace-nowrap transition-all"
+            >
+              <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                chat
+              </span>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              href="#contact"
+              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-xs hover:bg-dark-primary hover:text-warm-ivory whitespace-nowrap transition-colors"
+            >
+              Get a Quote
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-dark-outline-variant bg-dark-surface-container text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                {mobileMenuOpen ? "close" : "menu"}
+              </span>
+            </button>
+          </div>
         </div>
 
-        {/* Layer 3: Styled Contact Strip — Both Numbers & WhatsApp on ONE Row on Mobile */}
-        <div className="w-full bg-gradient-to-r from-obsidian via-dark-surface-container to-obsidian text-warm-ivory border-t border-champagne-gold/30">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4">
-            <div className="hidden lg:flex items-center gap-5">
-              <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-champagne-gold">
-                <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
-                  location_on
-                </span>
-                <span>MNT, Chennai</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border border-champagne-gold/40 bg-obsidian text-dark-primary font-label text-label-sm">
-                0% Commission &amp; Bank Loan Arranged
-              </span>
-            </div>
-
-            <div className="w-full lg:w-auto flex flex-nowrap items-center justify-between lg:justify-end gap-1.5 sm:gap-3 overflow-x-auto">
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="xl:hidden border-t border-dark-outline-variant bg-obsidian px-4 py-3 flex flex-col gap-1"
+          >
+            {NAV_LINKS.map((item) => (
               <a
-                href={`tel:+${PHONE1}`}
-                className="shrink-0 inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-sm bg-obsidian/80 border border-dark-outline-variant hover:border-champagne-gold/60 font-label text-[11px] sm:text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-200 tabular-nums whitespace-nowrap"
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between px-3 py-2 rounded-sm font-label text-label-sm text-warm-ivory hover:text-champagne-gold hover:bg-dark-surface-container transition-colors"
               >
-                <span className="material-symbols-outlined text-[14px] sm:text-body-md text-champagne-gold" aria-hidden="true">
-                  call
+                <span>{item.label}</span>
+                <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
+                  chevron_right
                 </span>
-                <span>9361162888</span>
               </a>
-
+            ))}
+            <div className="pt-2 mt-1 border-t border-dark-outline-variant flex flex-wrap items-center gap-2">
               <a
                 href={`tel:+${PHONE2}`}
-                className="shrink-0 inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-sm bg-obsidian/80 border border-dark-outline-variant hover:border-champagne-gold/60 font-label text-[11px] sm:text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-200 tabular-nums whitespace-nowrap"
+                onClick={() => setMobileMenuOpen(false)}
+                className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-label text-xs text-warm-ivory tabular-nums"
               >
-                <span className="material-symbols-outlined text-[14px] sm:text-body-md text-champagne-gold" aria-hidden="true">
+                <span className="material-symbols-outlined text-[14px] text-champagne-gold" aria-hidden="true">
                   call
                 </span>
                 <span>8248328996</span>
               </a>
-
               <a
-                href={`https://wa.me/${ENQUIRY_WA}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1 rounded-sm bg-emblem-green text-on-success border border-emblem-green/60 font-label text-[11px] sm:text-label-sm hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap"
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="sm:hidden inline-flex items-center px-3 py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-xs"
               >
-                <span className="material-symbols-outlined text-[14px] sm:text-body-sm" aria-hidden="true">
-                  chat
-                </span>
-                <span>WhatsApp</span>
+                Get a Quote
               </a>
             </div>
-          </div>
-        </div>
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">
