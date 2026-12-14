@@ -183,159 +183,48 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
-      {/* Combined Header: Mobile puts RK BUILDER + Nav on top, Phone + WhatsApp right below */}
-      <header className="sticky top-0 z-40 flex flex-col border-b border-light-outline-variant shadow-sm">
-        {/* Phone Numbers & WhatsApp Bar (below RK BUILDER on mobile via order-2, top on desktop via lg:order-1) */}
-        <div className="order-2 lg:order-1 bg-obsidian text-warm-ivory border-t border-dark-outline-variant lg:border-t-0 lg:border-b">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-            <div className="hidden lg:flex items-center gap-6">
-              <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-champagne-gold">
-                <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
-                  location_on
-                </span>
-                <span>MNT, Chennai</span>
-              </span>
-              <span className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-primary font-label text-label-sm">
-                0% Commission &amp; Bank Loan Arranged
-              </span>
-            </div>
-
-            <div className="w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-4">
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                <a
-                  href={`https://wa.me/${PHONE1}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-label text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change tabular-nums"
-                >
-                  <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
-                    call
-                  </span>
-                  <span>+91 93611 62888</span>
-                </a>
-                <a
-                  href={`https://wa.me/${PHONE2}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-label text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change tabular-nums"
-                >
-                  <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
-                    call
-                  </span>
-                  <span>+91 82483 28996</span>
-                </a>
-              </div>
-
-              <a
-                href={`https://wa.me/${ENQUIRY_WA}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-emblem-green text-on-success font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change"
-              >
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                  chat
-                </span>
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Brand + Navigation Bar (top on mobile via order-1, second on desktop via lg:order-2) */}
-        <div className="order-1 lg:order-2 bg-light-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 lg:py-4 flex items-center justify-between gap-3 sm:gap-6">
-            <a href="#home" className="flex items-center gap-3 group min-w-0">
-              <div
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-sm bg-obsidian flex items-center justify-center border border-champagne-gold shrink-0"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 40 40" className="w-6 h-6 sm:w-7 sm:h-7" fill="none">
-                  <path
-                    d="M6 20L20 8L34 20"
-                    stroke="#D96B27"
-                    strokeWidth="2.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M11 19V31H29V19"
-                    stroke="#1F6E43"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <rect x="17.5" y="22" width="5" height="9" fill="#C8A96E" />
-                </svg>
-              </div>
-              <div className="flex flex-col truncate">
-                <span className="font-headline text-headline-sm text-light-on-surface tracking-tight truncate">
-                  RK BUILDER
-                </span>
-                <span className="font-label text-label-sm text-light-on-surface-variant truncate">
-                  MNT, CHENNAI · C.M. RAJA
-                </span>
-              </div>
+      {/* Always-visible compact mobile nav bar */}
+          <nav
+            aria-label="Mobile quick navigation"
+            className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-low px-4 py-2 flex items-center gap-4 overflow-x-auto whitespace-nowrap"
+          >
+            <a
+              href="#home"
+              className="font-label text-label-sm text-light-on-surface hover:text-light-primary"
+            >
+              Home
             </a>
-
-            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
-              <a
-                href="#home"
-                className="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-              >
-                Home
-              </a>
-              <a
-                href="#about"
-                className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-              >
-                About
-              </a>
-              <a
-                href="#services"
-                className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-              >
-                Services
-              </a>
-              <a
-                href="#projects"
-                className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-              >
-                Projects
-              </a>
-              <a
-                href="#latest-updates"
-                className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-              >
-                Latest Updates
-              </a>
-              <a
-                href="#contact"
-                className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-              >
-                Contact
-              </a>
-            </nav>
-
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-sm bg-obsidian text-warm-ivory font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change"
-              >
-                <span>Get a Quote</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  {mobileMenuOpen ? "close" : "menu"}
-                </span>
-              </button>
-            </div>
-          </div>
+            <a
+              href="#about"
+              className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+            >
+              About
+            </a>
+            <a
+              href="#services"
+              className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+            >
+              Services
+            </a>
+            <a
+              href="#projects"
+              className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+            >
+              Projects
+            </a>
+            <a
+              href="#latest-updates"
+              className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+            >
+              Updates
+            </a>
+            <a
+              href="#contact"
+              className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+            >
+              Contact
+            </a>
+          </nav>
 
           {mobileMenuOpen && (
             <nav
@@ -386,8 +275,6 @@ export default function Home() {
               </a>
             </nav>
           )}
-        </div>
-      </header>
 
       <main className="flex-1">
         {/* Hero Section */}
