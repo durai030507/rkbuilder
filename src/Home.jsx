@@ -371,9 +371,9 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        {/* Full-Screen Hero Section Filling First Viewport From Top to Bottom */}
+        {/* Full-Screen Hero Section With Larger Text & Tight Spacing */}
         <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden flex flex-col">
-          <div className="relative min-h-[calc(100dvh-4.25rem)] sm:min-h-[calc(100dvh-4rem)] flex flex-col justify-between">
+          <div className="relative min-h-[calc(100dvh-4.25rem)] sm:min-h-[calc(100dvh-4rem)] flex flex-col justify-start sm:justify-between">
             <img
               src={hero.image}
               alt="Contemporary residence built by RK Builder MNT"
@@ -381,20 +381,20 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-obsidian via-obsidian/90 to-dark-surface-container-low/85" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-3.5 sm:py-8 lg:py-10 w-full flex-1 flex flex-col justify-between gap-2.5 sm:gap-6">
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3.5 pb-4 sm:py-8 lg:py-10 w-full flex flex-col justify-start sm:justify-between sm:flex-1 gap-2.5 sm:gap-5">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-5 lg:gap-8 items-start lg:items-end">
                 <div className="lg:col-span-8 flex flex-col gap-2 sm:gap-4">
                   <div className="inline-flex flex-wrap items-center gap-2">
-                    <span className="px-3.5 py-1 rounded-full bg-champagne-gold text-obsidian font-label text-[11px] sm:text-xs font-semibold tracking-wide shadow-sm">
+                    <span className="px-3.5 py-1 rounded-full bg-champagne-gold text-obsidian font-label text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
                       RK BUILDER · MNT, CHENNAI · OWNER C.M. RAJA
                     </span>
                   </div>
 
-                  <h1 className="font-headline text-[1.5rem] leading-[1.15] sm:text-5xl lg:text-[3.5rem] font-bold text-warm-ivory tracking-tight">
+                  <h1 className="font-headline text-[1.75rem] leading-[1.14] sm:text-5xl lg:text-[3.75rem] font-bold text-warm-ivory tracking-tight">
                     {hero.title}
                   </h1>
 
-                  <p className="font-body text-[13px] leading-[1.45] sm:text-lg lg:text-xl text-amber-50/90 max-w-2xl">
+                  <p className="font-body text-[15px] leading-[1.45] sm:text-xl lg:text-2xl text-amber-50/90 max-w-2xl">
                     {hero.subtitle}
                   </p>
 
@@ -420,7 +420,7 @@ export default function Home() {
                 <div className="lg:col-span-4 flex lg:flex-col items-stretch lg:items-end justify-between">
                   <div className="bg-dark-surface-container/95 border border-champagne-gold/45 rounded-md p-2.5 sm:p-4 w-full lg:max-w-xs flex flex-col gap-1 sm:gap-2.5 shadow-lg">
                     <div className="flex items-center justify-between">
-                      <span className="font-label text-xs font-semibold text-champagne-gold tabular-nums">
+                      <span className="font-label text-xs sm:text-sm font-semibold text-champagne-gold tabular-nums">
                         SLIDE 0{heroIndex + 1} / 03
                       </span>
                       <div className="flex items-center gap-2">
@@ -452,52 +452,52 @@ export default function Home() {
                         </button>
                       </div>
                     </div>
-                    <p className="font-body text-xs sm:text-sm font-medium text-warm-ivory line-clamp-1 sm:line-clamp-none">
+                    <p className="font-body text-sm sm:text-base font-medium text-warm-ivory line-clamp-1 sm:line-clamp-none">
                       {hero.caption}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Integrated Hero Highlight Cards Grounded at Base of Full-Screen Hero */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-2.5 sm:pt-3 border-t border-champagne-gold/25">
-                <div className="rounded-sm bg-dark-surface-container/90 border border-emerald-400/30 px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center gap-3">
-                  <span className="material-symbols-outlined text-emerald-300 text-lg sm:text-xl shrink-0" aria-hidden="true">
+              {/* Tightly Grouped Hero Highlight Cards Directly Below Slide Switcher */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 pt-2 sm:pt-3 border-t border-champagne-gold/25">
+                <div className="rounded-sm bg-dark-surface-container/90 border border-emerald-400/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
+                  <span className="material-symbols-outlined text-emerald-300 text-xl sm:text-2xl shrink-0" aria-hidden="true">
                     verified
                   </span>
                   <div>
-                    <p className="font-label text-xs font-semibold text-emerald-300">
+                    <p className="font-label text-xs sm:text-sm font-semibold text-emerald-300">
                       0% Commission Deals
                     </p>
-                    <p className="font-body text-xs text-warm-ivory/85">
+                    <p className="font-body text-xs sm:text-sm text-warm-ivory/90">
                       Direct clear-title land &amp; plot deals
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-sm bg-dark-surface-container/90 border border-champagne-gold/30 px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center gap-3">
-                  <span className="material-symbols-outlined text-champagne-gold text-lg sm:text-xl shrink-0" aria-hidden="true">
+                <div className="rounded-sm bg-dark-surface-container/90 border border-champagne-gold/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
+                  <span className="material-symbols-outlined text-champagne-gold text-xl sm:text-2xl shrink-0" aria-hidden="true">
                     account_balance
                   </span>
                   <div>
-                    <p className="font-label text-xs font-semibold text-champagne-gold">
+                    <p className="font-label text-xs sm:text-sm font-semibold text-champagne-gold">
                       Bank Loan Arranged
                     </p>
-                    <p className="font-body text-xs text-warm-ivory/85">
+                    <p className="font-body text-xs sm:text-sm text-warm-ivory/90">
                       Full legal, valuation &amp; bank sanction support
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-sm bg-dark-surface-container/90 border border-orange-400/30 px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center gap-3">
-                  <span className="material-symbols-outlined text-orange-300 text-lg sm:text-xl shrink-0" aria-hidden="true">
+                <div className="rounded-sm bg-dark-surface-container/90 border border-orange-400/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
+                  <span className="material-symbols-outlined text-orange-300 text-xl sm:text-2xl shrink-0" aria-hidden="true">
                     call
                   </span>
                   <div>
-                    <p className="font-label text-xs font-semibold text-orange-300 tabular-nums">
+                    <p className="font-label text-xs sm:text-sm font-semibold text-orange-300 tabular-nums">
                       9361162888 / 8248328996
                     </p>
-                    <p className="font-body text-xs text-warm-ivory/85">
+                    <p className="font-body text-xs sm:text-sm text-warm-ivory/90">
                       Direct site supervision by C.M. Raja
                     </p>
                   </div>
