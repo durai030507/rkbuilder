@@ -1,6 +1,60 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./supabaseclient";
 
+function RkMonogramLogo() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="w-8 h-8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M8 28L32 9L56 28"
+        stroke="#C8A96E"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14 27L32 13L43 21.5"
+        stroke="#D96B27"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="41" y="13" width="5" height="8" stroke="#C8A96E" strokeWidth="2.2" />
+      <path
+        d="M7 55H57"
+        stroke="#C8A96E"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M15 54V29H26.5C31.2 29 34 31.4 34 35.4C34 39.1 31.5 41.3 27.6 41.8L35 54H29.6L23.2 42.3H19.6V54H15ZM19.6 38.6H26.2C28.4 38.6 29.8 37.4 29.8 35.4C29.8 33.5 28.4 32.4 26.2 32.4H19.6V38.6Z"
+        fill="#C8A96E"
+      />
+      <path
+        d="M18.5 54V31.5H26.2C29.3 31.5 31.2 33.1 31.2 35.5C31.2 37.8 29.4 39.2 26.5 39.5"
+        stroke="#D96B27"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M37.5 54V29H42V40.8L51.8 29H57.4L46.8 41.2L57.8 54H52.1L42 42.2V54H37.5Z"
+        fill="#C8A96E"
+      />
+      <path
+        d="M44.5 41.4L54.8 30.8"
+        stroke="#D96B27"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export default function OwnerPortal() {
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -169,15 +223,21 @@ export default function OwnerPortal() {
     return (
       <div className="min-h-screen bg-obsidian text-warm-ivory flex items-center justify-center p-6">
         <div className="w-full max-w-md bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-8 flex flex-col gap-6">
-          <div>
-            <span className="text-xs font-bold text-champagne-gold tracking-wider">
-              PRIVATE OWNER ACCESS · RK BUILDER MNT
-            </span>
-            <h1 className="font-headline text-3xl mt-1">C.M. Raja — Owner Login</h1>
-            <p className="text-sm text-dark-on-surface-variant mt-1">
-              Sign in with your owner email and password to publish daily site photos &amp; videos.
-            </p>
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 shrink-0">
+              <RkMonogramLogo />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-champagne-gold tracking-wider">
+                PRIVATE OWNER ACCESS · RK BUILDER MNT
+              </span>
+              <h1 className="font-headline text-2xl sm:text-3xl mt-0.5">C.M. Raja — Owner Login</h1>
+            </div>
           </div>
+
+          <p className="text-sm text-dark-on-surface-variant">
+            Sign in with your owner email and password to publish daily site photos &amp; videos.
+          </p>
 
           <form onSubmit={handleLogin} className="flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
@@ -232,11 +292,16 @@ export default function OwnerPortal() {
     <div className="min-h-screen bg-obsidian text-warm-ivory">
       <header className="border-b border-dark-outline-variant bg-dark-surface-container-low">
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <span className="text-xs font-bold text-champagne-gold">
-              RK BUILDER MNT · PRIVATE OWNER PORTAL
-            </span>
-            <h1 className="font-headline text-2xl">Welcome, C.M. Raja</h1>
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 shrink-0">
+              <RkMonogramLogo />
+            </div>
+            <div className="min-w-0">
+              <span className="text-xs font-bold text-champagne-gold block truncate">
+                RK BUILDER MNT · PRIVATE OWNER PORTAL
+              </span>
+              <h1 className="font-headline text-2xl truncate">Welcome, C.M. Raja</h1>
+            </div>
           </div>
           <div className="flex items-center gap-3">
             <button
