@@ -371,9 +371,9 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        {/* Full-Fill Hero Section With Consistent Spacing Across All Slides */}
+        {/* Full-Viewport First Screen Hero With Identical Spacing Across All Slides */}
         <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden flex flex-col">
-          <div className="relative flex-1 sm:min-h-[540px] flex flex-col justify-start sm:justify-between">
+          <div className="relative min-h-[calc(100dvh-4.25rem)] sm:min-h-[calc(100dvh-4rem)] flex flex-col justify-between">
             <img
               src={hero.image}
               alt="Contemporary residence built by RK Builder MNT"
@@ -381,24 +381,24 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-obsidian via-obsidian/90 to-dark-surface-container-low/85" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3.5 pb-4 sm:py-10 lg:py-12 w-full flex-1 flex flex-col justify-start sm:justify-between gap-3.5 sm:gap-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-8 items-start lg:items-end">
-                <div className="lg:col-span-8 flex flex-col gap-2.5 sm:gap-5">
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3.5 pb-4 sm:py-8 lg:py-10 w-full flex-1 flex flex-col justify-between gap-3 sm:gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-start lg:items-end">
+                <div className="lg:col-span-8 flex flex-col gap-2 sm:gap-4">
                   <div className="inline-flex flex-wrap items-center gap-2">
                     <span className="px-3.5 py-1 rounded-full bg-champagne-gold text-obsidian font-label text-[11px] sm:text-xs font-semibold tracking-wide shadow-sm">
                       RK BUILDER · MNT, CHENNAI · OWNER C.M. RAJA
                     </span>
                   </div>
 
-                  <h1 className="font-headline text-[1.65rem] leading-[1.15] sm:text-5xl lg:text-[3.5rem] font-bold text-warm-ivory tracking-tight">
+                  <h1 className="font-headline text-[1.55rem] leading-[1.15] sm:text-5xl lg:text-[3.5rem] font-bold text-warm-ivory tracking-tight">
                     {hero.title}
                   </h1>
 
-                  <p className="font-body text-[14px] leading-[1.5] sm:text-lg lg:text-xl text-amber-50/90 max-w-2xl">
+                  <p className="font-body text-[13.5px] leading-[1.48] sm:text-lg lg:text-xl text-amber-50/90 max-w-2xl">
                     {hero.subtitle}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5 sm:pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
                     <a
                       href="#projects"
                       className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-sm bg-champagne-gold text-obsidian font-label text-xs sm:text-sm font-semibold hover:bg-amber-300 hover:-translate-y-0.5 transition-all"
@@ -417,8 +417,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 flex lg:flex-col items-stretch lg:items-end justify-between gap-2.5 sm:gap-3">
-                  <div className="bg-dark-surface-container/95 border border-champagne-gold/45 rounded-md p-3 sm:p-4 w-full lg:max-w-xs flex flex-col gap-1.5 sm:gap-2.5 shadow-lg">
+                <div className="lg:col-span-4 flex lg:flex-col items-stretch lg:items-end justify-between">
+                  <div className="bg-dark-surface-container/95 border border-champagne-gold/45 rounded-md p-2.5 sm:p-4 w-full lg:max-w-xs flex flex-col gap-1 sm:gap-2.5 shadow-lg">
                     <div className="flex items-center justify-between">
                       <span className="font-label text-xs font-semibold text-champagne-gold tabular-nums">
                         SLIDE 0{heroIndex + 1} / 03
@@ -459,7 +459,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Integrated Hero Highlight Bar Without Extra Vertical Spacing */}
+              {/* Integrated Hero Highlight Bar Anchored at Bottom of First Screen */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 pt-2.5 sm:pt-3 border-t border-champagne-gold/25">
                 <div className="rounded-sm bg-dark-surface-container/90 border border-emerald-400/30 px-3.5 py-2 sm:px-4 sm:py-3 flex items-center gap-3">
                   <span className="material-symbols-outlined text-emerald-300 text-lg sm:text-xl shrink-0" aria-hidden="true">
