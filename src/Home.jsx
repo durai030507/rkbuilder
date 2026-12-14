@@ -5,6 +5,13 @@ const PHONE1 = "919361162888";
 const PHONE2 = "918248328996";
 const ENQUIRY_WA = OWNER_WHATSAPP || "919940307080";
 
+const WHATSAPP_QUOTE =
+  "Hello RK Builder MNT, I would like to enquire about low-budget house construction or 0% commission plots.\nPlease share available options, bank loan support, and site visit details.";
+
+function buildWhatsAppUrl(phone, quote = WHATSAPP_QUOTE) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(quote)}`;
+}
+
 const HERO_SLIDES = [
   {
     title: "Low-Budget Homes & Clear-Title Land, Built With Architectural Precision.",
@@ -234,7 +241,7 @@ export default function Home() {
     setFeedback("");
 
     const messageText = `New Enquiry - RK Builder MNT (MNT, Chennai)\n\nName: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nBudget: ${form.budget}\nMessage: ${form.message}`;
-    const waUrl = `https://wa.me/${ENQUIRY_WA}?text=${encodeURIComponent(messageText)}`;
+    const waUrl = buildWhatsAppUrl(ENQUIRY_WA, messageText);
     const waTab = window.open("", "_blank");
 
     const { error } = await supabase.from("enquiries").insert({
@@ -270,16 +277,16 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
       {/* Single-Row Top Bar + Always-Visible Mobile Nav Strip */}
       <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-champagne-gold/30 text-warm-ivory shadow-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-12 sm:h-16 py-1 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
-          <a href="#home" className="group flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/75 group-hover:border-champagne-gold group-hover:scale-105 transition-all shrink-0">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 min-h-12 sm:h-16 py-1 sm:py-0 flex items-center justify-between gap-1.5 sm:gap-4">
+          <a href="#home" className="group flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/75 group-hover:border-champagne-gold group-hover:scale-105 transition-all shrink-0">
               <RkMonogramLogo />
             </div>
             <div className="leading-tight">
-              <span className="font-headline text-xs sm:text-base text-champagne-gold group-hover:text-amber-300 block whitespace-nowrap transition-colors">
+              <span className="font-headline text-[11px] sm:text-base text-champagne-gold group-hover:text-amber-300 block whitespace-nowrap transition-colors">
                 RK BUILDER
               </span>
-              <span className="font-label text-[9px] sm:text-[10px] text-emerald-300 group-hover:text-amber-200 block whitespace-nowrap transition-colors">
+              <span className="font-label text-[8px] sm:text-[10px] text-emerald-300 group-hover:text-amber-200 block whitespace-nowrap transition-colors">
                 MNT,CHENNAI-CM.RAJA
               </span>
             </div>
@@ -300,12 +307,13 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <a
               href={`tel:+${PHONE1}`}
-              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm bg-dark-surface-container border border-champagne-gold/55 hover:border-champagne-gold hover:bg-champagne-gold/15 hover:-translate-y-0.5 active:scale-95 font-label text-[10px] sm:text-xs text-champagne-gold tabular-nums whitespace-nowrap transition-all"
+              aria-label="Call 9361162888"
+              className="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-sm bg-dark-surface-container border border-champagne-gold/55 hover:border-champagne-gold hover:bg-champagne-gold/15 hover:-translate-y-0.5 active:scale-95 font-label text-[9px] sm:text-xs text-champagne-gold tabular-nums whitespace-nowrap transition-all"
             >
-              <span className="material-symbols-outlined text-[13px] sm:text-[14px] text-champagne-gold" aria-hidden="true">
+              <span className="material-symbols-outlined text-[12px] sm:text-[14px] text-champagne-gold" aria-hidden="true">
                 call
               </span>
               <span>9361162888</span>
@@ -322,12 +330,12 @@ export default function Home() {
             </a>
 
             <a
-              href={`https://wa.me/${ENQUIRY_WA}`}
+              href={buildWhatsAppUrl(ENQUIRY_WA)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-sm bg-emblem-green text-warm-ivory hover:text-emerald-100 hover:brightness-110 hover:-translate-y-0.5 active:scale-95 font-label text-[10px] sm:text-xs whitespace-nowrap transition-all"
+              className="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-sm bg-emblem-green text-warm-ivory hover:text-emerald-100 hover:brightness-110 hover:-translate-y-0.5 active:scale-95 font-label text-[9px] sm:text-xs whitespace-nowrap transition-all"
             >
-              <span className="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">
+              <span className="material-symbols-outlined text-[12px] sm:text-[14px]" aria-hidden="true">
                 chat
               </span>
               <span>WhatsApp</span>
@@ -335,9 +343,9 @@ export default function Home() {
 
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-xs hover:bg-amber-300 whitespace-nowrap transition-colors"
+              className="inline-flex items-center px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-[9px] sm:text-xs font-semibold hover:bg-amber-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap transition-all"
             >
-              Get a Quote
+              Enquiry
             </a>
           </div>
         </div>
@@ -988,7 +996,7 @@ export default function Home() {
                       Call
                     </a>
                     <a
-                      href={`https://wa.me/${contactItem.phone}`}
+                      href={buildWhatsAppUrl(contactItem.phone)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-4 py-2 rounded-sm bg-emblem-green text-on-success font-label text-label-sm hover:opacity-90"
@@ -1104,9 +1112,7 @@ export default function Home() {
                     {submitting ? "Sending..." : "Send Enquiry on WhatsApp"}
                   </button>
                   <a
-                    href={`https://wa.me/${ENQUIRY_WA}?text=${encodeURIComponent(
-                      "Hello C.M. Raja (RK Builder MNT), I would like to enquire about a house or land deal."
-                    )}`}
+                    href={buildWhatsAppUrl(ENQUIRY_WA)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-6 py-3.5 rounded-sm bg-emblem-green text-on-success font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change"
@@ -1219,9 +1225,10 @@ export default function Home() {
                 Close
               </button>
               <a
-                href={`https://wa.me/${ENQUIRY_WA}?text=${encodeURIComponent(
-                  "Hi, I am interested in: " + selectedProject.title
-                )}`}
+                href={buildWhatsAppUrl(
+                  ENQUIRY_WA,
+                  `Hello RK Builder MNT, I want to enquire about "${selectedProject.title}".\nPlease share pricing, availability, and bank loan details.`
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-sm bg-obsidian text-warm-ivory font-label text-label-lg hover:bg-light-primary"
