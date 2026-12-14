@@ -247,16 +247,16 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
       {/* Single-Row Top Bar + Always-Visible Mobile Nav Strip */}
       <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-dark-outline-variant text-warm-ivory shadow-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <a href="#home" className="group flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold transition-colors">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-14 sm:h-16 py-1.5 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+          <a href="#home" className="group flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold transition-colors shrink-0">
               <RkMonogramLogo />
             </div>
-            <div className="leading-tight">
-              <span className="font-headline text-sm sm:text-base text-warm-ivory group-hover:text-champagne-gold block transition-colors">
+            <div className="leading-tight min-w-0">
+              <span className="font-headline text-xs sm:text-base text-warm-ivory group-hover:text-champagne-gold block truncate transition-colors">
                 RK BUILDER
               </span>
-              <span className="font-label text-[10px] text-champagne-gold/90 hidden sm:block">
+              <span className="font-label text-[9px] sm:text-[10px] text-champagne-gold/90 block truncate">
                 MNT, CHENNAI · C.M. RAJA
               </span>
             </div>
@@ -277,12 +277,12 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <a
               href={`tel:+${PHONE1}`}
-              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant hover:border-champagne-gold font-label text-[11px] sm:text-xs text-warm-ivory hover:text-champagne-gold tabular-nums whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant hover:border-champagne-gold font-label text-[10px] sm:text-xs text-warm-ivory hover:text-champagne-gold tabular-nums whitespace-nowrap transition-colors"
             >
-              <span className="material-symbols-outlined text-[14px] text-champagne-gold" aria-hidden="true">
+              <span className="material-symbols-outlined text-[13px] sm:text-[14px] text-champagne-gold" aria-hidden="true">
                 call
               </span>
               <span>9361162888</span>
@@ -302,9 +302,9 @@ export default function Home() {
               href={`https://wa.me/${ENQUIRY_WA}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-sm bg-emblem-green text-on-success font-label text-[11px] sm:text-xs hover:brightness-110 whitespace-nowrap transition-all"
+              className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-sm bg-emblem-green text-on-success font-label text-[10px] sm:text-xs hover:brightness-110 whitespace-nowrap transition-all"
             >
-              <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+              <span className="material-symbols-outlined text-[13px] sm:text-[14px]" aria-hidden="true">
                 chat
               </span>
               <span>WhatsApp</span>
@@ -334,7 +334,7 @@ export default function Home() {
         {/* Always-Visible Mobile Navigation Links Row */}
         <nav
           aria-label="Mobile section navigation"
-          className="lg:hidden border-t border-dark-outline-variant/80 bg-dark-surface-container-low/95 px-3 py-1.5 flex items-center justify-between gap-1 overflow-x-auto"
+          className="lg:hidden border-t border-dark-outline-variant/80 bg-dark-surface-container-low/95 px-2.5 py-1.5 flex items-center justify-between gap-1 overflow-x-auto"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -387,7 +387,7 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/35" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-10 lg:py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
               <div className="lg:col-span-8 flex flex-col gap-4 sm:gap-5">
                 <div className="inline-flex flex-wrap items-center gap-2">
                   <span className="px-3 py-1 rounded-full bg-champagne-gold text-light-on-primary-container font-label text-[11px] sm:text-label-sm">
