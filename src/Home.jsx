@@ -248,7 +248,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
-      {/* Multi-Layer Sticky Header: 1. Brand Layer, 2. Nav Button Layer, 3. Direct Contact Strip */}
+      {/* Multi-Layer Sticky Header: 1. Brand Layer, 2. Nav Button Layer, 3. Single-Line Contact Strip */}
       <header className="sticky top-0 z-40 w-full flex flex-col border-b border-dark-outline-variant bg-obsidian shadow-md">
         {/* Layer 1: Brand + Quote CTA + Mobile Drawer Trigger */}
         <div className="w-full bg-obsidian text-warm-ivory">
@@ -325,54 +325,49 @@ export default function Home() {
           )}
         </div>
 
-        {/* Layer 3: Contact & Quick Action Strip (below Brand + Nav on mobile) */}
-        <div className="w-full bg-light-surface-container-low text-light-on-surface border-t border-light-outline-variant">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        {/* Layer 3: Styled Contact Strip — Both Numbers & WhatsApp on ONE Row on Mobile */}
+        <div className="w-full bg-gradient-to-r from-obsidian via-dark-surface-container to-obsidian text-warm-ivory border-t border-champagne-gold/30">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4">
             <div className="hidden lg:flex items-center gap-5">
-              <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
-                <span className="material-symbols-outlined text-body-md text-emblem-orange" aria-hidden="true">
+              <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-champagne-gold">
+                <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
                   location_on
                 </span>
                 <span>MNT, Chennai</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-emblem-green font-label text-label-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border border-champagne-gold/40 bg-obsidian text-dark-primary font-label text-label-sm">
                 0% Commission &amp; Bank Loan Arranged
               </span>
             </div>
 
-            <div className="w-full lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                <a
-                  href={`https://wa.me/${PHONE1}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary transition-colors duration-200 tabular-nums"
-                >
-                  <span className="material-symbols-outlined text-body-md text-emblem-orange" aria-hidden="true">
-                    call
-                  </span>
-                  <span>+91 93611 62888</span>
-                </a>
-                <a
-                  href={`https://wa.me/${PHONE2}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary transition-colors duration-200 tabular-nums"
-                >
-                  <span className="material-symbols-outlined text-body-md text-emblem-orange" aria-hidden="true">
-                    call
-                  </span>
-                  <span>+91 82483 28996</span>
-                </a>
-              </div>
+            <div className="w-full lg:w-auto flex flex-nowrap items-center justify-between lg:justify-end gap-1.5 sm:gap-3 overflow-x-auto">
+              <a
+                href={`tel:+${PHONE1}`}
+                className="shrink-0 inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-sm bg-obsidian/80 border border-dark-outline-variant hover:border-champagne-gold/60 font-label text-[11px] sm:text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-200 tabular-nums whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[14px] sm:text-body-md text-champagne-gold" aria-hidden="true">
+                  call
+                </span>
+                <span>9361162888</span>
+              </a>
+
+              <a
+                href={`tel:+${PHONE2}`}
+                className="shrink-0 inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-sm bg-obsidian/80 border border-dark-outline-variant hover:border-champagne-gold/60 font-label text-[11px] sm:text-label-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-200 tabular-nums whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[14px] sm:text-body-md text-champagne-gold" aria-hidden="true">
+                  call
+                </span>
+                <span>8248328996</span>
+              </a>
 
               <a
                 href={`https://wa.me/${ENQUIRY_WA}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-sm bg-emblem-green text-on-success font-label text-label-sm hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+                className="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1 rounded-sm bg-emblem-green text-on-success border border-emblem-green/60 font-label text-[11px] sm:text-label-sm hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap"
               >
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                <span className="material-symbols-outlined text-[14px] sm:text-body-sm" aria-hidden="true">
                   chat
                 </span>
                 <span>WhatsApp</span>
