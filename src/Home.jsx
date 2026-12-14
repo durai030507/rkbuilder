@@ -80,17 +80,17 @@ const NAV_LINKS = [
   {
     href: "#about",
     label: "About",
-    textClass: "text-sky-300 hover:text-obsidian hover:bg-sky-300 active:scale-95",
+    textClass: "text-warm-ivory hover:text-champagne-gold hover:bg-dark-surface-container active:scale-95",
   },
   {
     href: "#services",
     label: "Services",
-    textClass: "text-amber-300 hover:text-obsidian hover:bg-amber-300 active:scale-95",
+    textClass: "text-emerald-300 hover:text-obsidian hover:bg-emerald-300 active:scale-95",
   },
   {
     href: "#projects",
     label: "Projects",
-    textClass: "text-emerald-300 hover:text-obsidian hover:bg-emerald-300 active:scale-95",
+    textClass: "text-amber-300 hover:text-obsidian hover:bg-amber-300 active:scale-95",
   },
   {
     href: "#latest-updates",
@@ -100,7 +100,7 @@ const NAV_LINKS = [
   {
     href: "#contact",
     label: "Contact",
-    textClass: "text-rose-300 hover:text-obsidian hover:bg-rose-300 active:scale-95",
+    textClass: "text-champagne-gold hover:text-obsidian hover:bg-champagne-gold active:scale-95",
   },
 ];
 
@@ -269,17 +269,17 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
       {/* Single-Row Top Bar + Always-Visible Mobile Nav Strip */}
-      <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-dark-outline-variant text-warm-ivory shadow-md">
+      <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-champagne-gold/30 text-warm-ivory shadow-md">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-12 sm:h-16 py-1 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
           <a href="#home" className="group flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold group-hover:scale-105 transition-all shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/75 group-hover:border-champagne-gold group-hover:scale-105 transition-all shrink-0">
               <RkMonogramLogo />
             </div>
             <div className="leading-tight">
               <span className="font-headline text-xs sm:text-base text-champagne-gold group-hover:text-amber-300 block whitespace-nowrap transition-colors">
                 RK BUILDER
               </span>
-              <span className="font-label text-[9px] sm:text-[10px] text-emerald-300 group-hover:text-sky-300 block whitespace-nowrap transition-colors">
+              <span className="font-label text-[9px] sm:text-[10px] text-emerald-300 group-hover:text-amber-200 block whitespace-nowrap transition-colors">
                 MNT,CHENNAI-CM.RAJA
               </span>
             </div>
@@ -303,9 +303,9 @@ export default function Home() {
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href={`tel:+${PHONE1}`}
-              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm bg-dark-surface-container border border-amber-400/50 hover:border-amber-300 hover:bg-amber-300/15 hover:-translate-y-0.5 active:scale-95 font-label text-[10px] sm:text-xs text-amber-300 tabular-nums whitespace-nowrap transition-all"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-sm bg-dark-surface-container border border-champagne-gold/55 hover:border-champagne-gold hover:bg-champagne-gold/15 hover:-translate-y-0.5 active:scale-95 font-label text-[10px] sm:text-xs text-champagne-gold tabular-nums whitespace-nowrap transition-all"
             >
-              <span className="material-symbols-outlined text-[13px] sm:text-[14px] text-amber-300" aria-hidden="true">
+              <span className="material-symbols-outlined text-[13px] sm:text-[14px] text-champagne-gold" aria-hidden="true">
                 call
               </span>
               <span>9361162888</span>
@@ -335,7 +335,7 @@ export default function Home() {
 
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-xs hover:bg-dark-primary hover:text-warm-ivory whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-xs hover:bg-amber-300 whitespace-nowrap transition-colors"
             >
               Get a Quote
             </a>
@@ -345,7 +345,7 @@ export default function Home() {
         {/* Always-Visible Mobile Navigation Links Row */}
         <nav
           aria-label="Mobile section navigation"
-          className="lg:hidden border-t border-dark-outline-variant/80 bg-dark-surface-container-low/95 px-2 py-1 flex items-center justify-between gap-1 overflow-x-auto"
+          className="lg:hidden border-t border-champagne-gold/20 bg-dark-surface-container-low px-2 py-1 flex items-center justify-between gap-1 overflow-x-auto"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -360,111 +360,137 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        {/* Hero Section Sized to First Screen */}
-        <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden">
-          <div className="relative min-h-[calc(100dvh-4.5rem)] sm:min-h-0 flex items-start sm:items-center">
+        {/* Full-Fill Hero Section With Maximized Typography & Architectural Palette */}
+        <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden flex flex-col">
+          <div className="relative flex-1 min-h-[calc(100dvh-4.25rem)] sm:min-h-[540px] flex flex-col justify-between">
             <img
               key={hero.image}
               src={hero.image}
               alt="Contemporary residence built by RK Builder MNT"
-              className="absolute inset-0 w-full h-full object-cover opacity-55 transition-opacity duration-surface-enter"
+              className="absolute inset-0 w-full h-full object-cover opacity-50 transition-opacity duration-surface-enter"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/35" />
+            <div className="absolute inset-0 bg-gradient-to-br from-obsidian via-obsidian/90 to-dark-surface-container-low/85" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-5 sm:py-9 lg:py-11 w-full grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start lg:items-end">
-              <div className="lg:col-span-8 flex flex-col gap-2.5 sm:gap-4">
-                <div className="inline-flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-champagne-gold text-light-on-primary-container font-label text-[10px] sm:text-label-sm">
-                    RK BUILDER · MNT, CHENNAI · OWNER C.M. RAJA
-                  </span>
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-5 sm:py-10 lg:py-12 w-full flex-1 flex flex-col justify-between gap-5 sm:gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start lg:items-end">
+                <div className="lg:col-span-8 flex flex-col gap-3.5 sm:gap-5">
+                  <div className="inline-flex flex-wrap items-center gap-2">
+                    <span className="px-3.5 py-1 rounded-full bg-champagne-gold text-obsidian font-label text-[11px] sm:text-xs font-semibold tracking-wide shadow-sm">
+                      RK BUILDER · MNT, CHENNAI · OWNER C.M. RAJA
+                    </span>
+                  </div>
+
+                  <h1 className="font-headline text-[1.85rem] leading-[1.12] sm:text-5xl lg:text-[3.5rem] font-bold text-warm-ivory tracking-tight text-balance">
+                    {hero.title}
+                  </h1>
+
+                  <p className="font-body text-[15px] leading-[1.55] sm:text-lg lg:text-xl text-amber-50/90 max-w-2xl text-pretty">
+                    {hero.subtitle}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href="#projects"
+                      className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-sm bg-champagne-gold text-obsidian font-label text-xs sm:text-sm font-semibold hover:bg-amber-300 hover:-translate-y-0.5 transition-all"
+                    >
+                      <span>Explore Projects</span>
+                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                        arrow_forward
+                      </span>
+                    </a>
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-sm border border-emerald-400/50 bg-emerald-950/60 text-emerald-200 font-label text-xs sm:text-sm font-semibold hover:border-emerald-300 hover:bg-emerald-900/70 hover:-translate-y-0.5 transition-all"
+                    >
+                      <span>Request Callback</span>
+                    </a>
+                  </div>
                 </div>
 
-                <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-warm-ivory text-balance">
-                  {hero.title}
-                </h1>
-
-                <p className="font-body text-body-sm sm:text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
-                  {hero.subtitle}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-sm bg-champagne-gold text-light-on-primary-container font-label text-xs sm:text-label-lg hover:bg-dark-primary transition-colors duration-state-change"
-                  >
-                    <span>Explore Projects</span>
-                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                      arrow_forward
-                    </span>
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-sm border border-dark-outline bg-dark-surface-container-low text-warm-ivory font-label text-xs sm:text-label-lg hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
-                  >
-                    <span>Request Callback</span>
-                  </a>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 sm:gap-6 pt-2 border-t border-dark-outline-variant max-w-2xl">
-                  <div className="flex items-center gap-1.5 text-xs sm:text-body-sm text-dark-on-surface-variant">
-                    <span className="material-symbols-outlined text-champagne-gold text-base sm:text-title-md" aria-hidden="true">
-                      verified
-                    </span>
-                    <span>0% Commission Deals</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs sm:text-body-sm text-dark-on-surface-variant">
-                    <span className="material-symbols-outlined text-champagne-gold text-base sm:text-title-md" aria-hidden="true">
-                      account_balance
-                    </span>
-                    <span>Bank Loan Arranged</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs sm:text-body-sm text-dark-on-surface-variant tabular-nums">
-                    <span className="material-symbols-outlined text-champagne-gold text-base sm:text-title-md" aria-hidden="true">
-                      call
-                    </span>
-                    <span>9361162888 / 8248328996</span>
+                <div className="lg:col-span-4 flex lg:flex-col items-stretch lg:items-end justify-between gap-3">
+                  <div className="bg-dark-surface-container/95 border border-champagne-gold/45 rounded-md p-4 w-full lg:max-w-xs flex flex-col gap-2.5 shadow-lg">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label text-xs font-semibold text-champagne-gold tabular-nums">
+                        SLIDE 0{heroIndex + 1} / 03
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setHeroIndex(
+                              (heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                            )
+                          }
+                          aria-label="Previous slide"
+                          className="w-8 h-8 rounded-full border border-champagne-gold/40 bg-obsidian/80 flex items-center justify-center text-champagne-gold hover:bg-champagne-gold hover:text-obsidian transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                            chevron_left
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setHeroIndex((heroIndex + 1) % HERO_SLIDES.length)
+                          }
+                          aria-label="Next slide"
+                          className="w-8 h-8 rounded-full border border-champagne-gold/40 bg-obsidian/80 flex items-center justify-center text-champagne-gold hover:bg-champagne-gold hover:text-obsidian transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                            chevron_right
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                    <p className="font-body text-sm font-medium text-warm-ivory">
+                      {hero.caption}
+                    </p>
                   </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-4 flex lg:flex-col items-center lg:items-end justify-between gap-2">
-                <div className="bg-dark-surface-container border border-dark-outline-variant rounded-md p-3.5 sm:p-4 w-full max-w-xs flex flex-col gap-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-label text-label-sm text-champagne-gold tabular-nums">
-                      0{heroIndex + 1} / 03
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setHeroIndex(
-                            (heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-                          )
-                        }
-                        aria-label="Previous slide"
-                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-dark-outline-variant flex items-center justify-center text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
-                      >
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                          chevron_left
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setHeroIndex((heroIndex + 1) % HERO_SLIDES.length)
-                        }
-                        aria-label="Next slide"
-                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-dark-outline-variant flex items-center justify-center text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
-                      >
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                          chevron_right
-                        </span>
-                      </button>
-                    </div>
+              {/* Integrated Hero Highlight Bar Filling the Lower Hero Space */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-3 border-t border-champagne-gold/25">
+                <div className="rounded-sm bg-dark-surface-container/90 border border-emerald-400/30 px-4 py-3 flex items-center gap-3">
+                  <span className="material-symbols-outlined text-emerald-300 text-xl shrink-0" aria-hidden="true">
+                    verified
+                  </span>
+                  <div>
+                    <p className="font-label text-xs font-semibold text-emerald-300">
+                      0% Commission Deals
+                    </p>
+                    <p className="font-body text-xs text-warm-ivory/85">
+                      Direct clear-title land &amp; plot deals
+                    </p>
                   </div>
-                  <p className="font-body text-xs sm:text-body-sm text-dark-on-surface-variant">
-                    {hero.caption}
-                  </p>
+                </div>
+
+                <div className="rounded-sm bg-dark-surface-container/90 border border-champagne-gold/30 px-4 py-3 flex items-center gap-3">
+                  <span className="material-symbols-outlined text-champagne-gold text-xl shrink-0" aria-hidden="true">
+                    account_balance
+                  </span>
+                  <div>
+                    <p className="font-label text-xs font-semibold text-champagne-gold">
+                      Bank Loan Arranged
+                    </p>
+                    <p className="font-body text-xs text-warm-ivory/85">
+                      Full legal, valuation &amp; bank sanction support
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-sm bg-dark-surface-container/90 border border-orange-400/30 px-4 py-3 flex items-center gap-3">
+                  <span className="material-symbols-outlined text-orange-300 text-xl shrink-0" aria-hidden="true">
+                    call
+                  </span>
+                  <div>
+                    <p className="font-label text-xs font-semibold text-orange-300 tabular-nums">
+                      9361162888 / 8248328996
+                    </p>
+                    <p className="font-body text-xs text-warm-ivory/85">
+                      Direct site supervision by C.M. Raja
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
