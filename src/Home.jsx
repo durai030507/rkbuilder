@@ -333,7 +333,7 @@ export default function Home() {
               href={buildWhatsAppUrl(ENQUIRY_WA)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-sm bg-emblem-green text-warm-ivory hover:text-emerald-100 hover:brightness-110 hover:-translate-y-0.5 active:scale-95 font-label text-[9px] sm:text-xs whitespace-nowrap transition-all"
+              className="inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-sm bg-emblem-green text-warm-ivory hover:text-emerald-100 hover:brightness-110 hover:-translate-y-0.5 active:scale-95 font-label text-[9px] sm:text-xs whitespace-nowrap transition-all"
             >
               <span className="material-symbols-outlined text-[12px] sm:text-[14px]" aria-hidden="true">
                 chat
@@ -342,10 +342,13 @@ export default function Home() {
             </a>
 
             <a
-              href="#contact"
-              className="inline-flex items-center px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-[9px] sm:text-xs font-semibold hover:bg-amber-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap transition-all"
+              href="#enquiry-form"
+              className="inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-[9px] sm:text-xs font-semibold hover:bg-amber-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap transition-all"
             >
-              Enquiry
+              <span className="material-symbols-outlined text-[12px] sm:text-[14px]" aria-hidden="true">
+                edit_note
+              </span>
+              <span>Enquiry</span>
             </a>
           </div>
         </div>
@@ -407,7 +410,7 @@ export default function Home() {
                       </span>
                     </a>
                     <a
-                      href="#contact"
+                      href="#enquiry-form"
                       className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-sm border border-emerald-400/50 bg-emerald-950/60 text-emerald-200 font-label text-xs sm:text-sm font-semibold hover:border-emerald-300 hover:bg-emerald-900/70 hover:-translate-y-0.5 transition-all"
                     >
                       <span>Request Callback</span>
@@ -643,7 +646,7 @@ export default function Home() {
                   </h2>
                 </div>
                 <a
-                  href="#contact"
+                  href="#enquiry-form"
                   className="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-1.5"
                 >
                   <span>Discuss Your Requirement</span>
@@ -1020,7 +1023,10 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 sm:p-8">
+            <div
+              id="enquiry-form"
+              className="scroll-mt-24 lg:col-span-7 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 sm:p-8"
+            >
               <h3 className="font-headline text-headline-md text-warm-ivory">
                 Request a Project Quote or Site Visit
               </h3>
@@ -1134,14 +1140,19 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between gap-6">
-          <div>
-            <p className="font-headline text-headline-sm text-warm-ivory">
-              RK BUILDER
-            </p>
-            <p className="font-body text-body-sm text-dark-on-surface-variant mt-1">
-              MNT, Chennai · Owner: C.M. Raja · 0% Commission &amp; Bank Loan Assistance
-            </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 shrink-0">
+              <RkMonogramLogo />
+            </div>
+            <div>
+              <p className="font-headline text-headline-sm text-champagne-gold">
+                RK BUILDER
+              </p>
+              <p className="font-body text-body-sm text-dark-on-surface-variant mt-0.5">
+                MNT, Chennai · Owner: C.M. Raja · 0% Commission &amp; Bank Loan Assistance
+              </p>
+            </div>
           </div>
           <div className="font-body text-body-sm text-dark-on-surface-variant md:text-right tabular-nums">
             <p>+91 93611 62888 · +91 82483 28996</p>
