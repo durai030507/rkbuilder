@@ -245,11 +245,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
-      {/* Single-Row Top Navigation Bar */}
+      {/* Single-Row Top Bar + Always-Visible Mobile Nav Strip */}
       <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-dark-outline-variant text-warm-ivory shadow-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <a href="#home" className="group flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold transition-colors">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <a href="#home" className="group flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/70 group-hover:border-champagne-gold transition-colors">
               <RkMonogramLogo />
             </div>
             <div className="leading-tight">
@@ -264,7 +264,7 @@ export default function Home() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-1"
           >
             {NAV_LINKS.map((item) => (
               <a
@@ -320,40 +320,43 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle navigation menu"
+              aria-label="Toggle quick contact menu"
               aria-expanded={mobileMenuOpen}
-              className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-dark-outline-variant bg-dark-surface-container text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm border border-dark-outline-variant bg-dark-surface-container text-warm-ivory hover:border-champagne-gold hover:text-champagne-gold transition-colors"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                {mobileMenuOpen ? "close" : "menu"}
+                {mobileMenuOpen ? "close" : "more_vert"}
               </span>
             </button>
           </div>
         </div>
 
+        {/* Always-Visible Mobile Navigation Links Row */}
+        <nav
+          aria-label="Mobile section navigation"
+          className="lg:hidden border-t border-dark-outline-variant/80 bg-dark-surface-container-low/95 px-3 py-1.5 flex items-center justify-between gap-1 overflow-x-auto"
+        >
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="px-2 py-1 rounded-sm font-label text-[11px] text-warm-ivory/90 hover:text-champagne-gold hover:bg-dark-surface-container whitespace-nowrap transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         {mobileMenuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="xl:hidden border-t border-dark-outline-variant bg-obsidian px-4 py-3 flex flex-col gap-1"
-          >
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-2 rounded-sm font-label text-label-sm text-warm-ivory hover:text-champagne-gold hover:bg-dark-surface-container transition-colors"
-              >
-                <span>{item.label}</span>
-                <span className="material-symbols-outlined text-body-md text-champagne-gold" aria-hidden="true">
-                  chevron_right
-                </span>
-              </a>
-            ))}
-            <div className="pt-2 mt-1 border-t border-dark-outline-variant flex flex-wrap items-center gap-2">
+          <div className="lg:hidden border-t border-dark-outline-variant bg-obsidian px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="text-champagne-gold font-label">
+              MNT, Chennai · C.M. Raja
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
               <a
                 href={`tel:+${PHONE2}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-label text-xs text-warm-ivory tabular-nums"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-label text-xs text-warm-ivory tabular-nums"
               >
                 <span className="material-symbols-outlined text-[14px] text-champagne-gold" aria-hidden="true">
                   call
@@ -363,19 +366,19 @@ export default function Home() {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="sm:hidden inline-flex items-center px-3 py-1.5 rounded-sm bg-champagne-gold text-obsidian font-label text-xs"
+                className="inline-flex items-center px-3 py-1 rounded-sm bg-champagne-gold text-obsidian font-label text-xs"
               >
                 Get a Quote
               </a>
             </div>
-          </nav>
+          </div>
         )}
       </header>
 
       <main className="flex-1">
-        {/* Hero Section */}
+        {/* Hero Section with Compact Top Spacing */}
         <section id="home" className="relative bg-obsidian text-warm-ivory overflow-hidden">
-          <div className="relative min-h-[640px] flex items-center">
+          <div className="relative flex items-center">
             <img
               key={hero.image}
               src={hero.image}
@@ -384,10 +387,10 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/35" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-              <div className="lg:col-span-8 flex flex-col gap-6">
-                <div className="inline-flex flex-wrap items-center gap-3">
-                  <span className="px-3.5 py-1 rounded-full bg-champagne-gold text-light-on-primary-container font-label text-label-sm">
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+              <div className="lg:col-span-8 flex flex-col gap-4 sm:gap-5">
+                <div className="inline-flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-champagne-gold text-light-on-primary-container font-label text-[11px] sm:text-label-sm">
                     RK BUILDER · MNT, CHENNAI · OWNER C.M. RAJA
                   </span>
                 </div>
@@ -396,14 +399,14 @@ export default function Home() {
                   {hero.title}
                 </h1>
 
-                <p className="font-body text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
+                <p className="font-body text-body-md sm:text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
                   {hero.subtitle}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-4 pt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
                     href="#projects"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-champagne-gold text-light-on-primary-container font-label text-label-lg hover:bg-dark-primary transition-colors duration-state-change"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-champagne-gold text-light-on-primary-container font-label text-label-lg hover:bg-dark-primary transition-colors duration-state-change"
                   >
                     <span>Explore Projects</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -412,13 +415,13 @@ export default function Home() {
                   </a>
                   <a
                     href="#contact"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm border border-dark-outline bg-dark-surface-container-low text-warm-ivory font-label text-label-lg hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm border border-dark-outline bg-dark-surface-container-low text-warm-ivory font-label text-label-lg hover:border-champagne-gold hover:text-champagne-gold transition-colors duration-state-change"
                   >
                     <span>Request Callback</span>
                   </a>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-dark-outline-variant max-w-2xl">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-3 border-t border-dark-outline-variant max-w-2xl">
                   <div className="flex items-center gap-2 text-body-sm text-dark-on-surface-variant">
                     <span className="material-symbols-outlined text-champagne-gold text-title-md" aria-hidden="true">
                       verified
@@ -440,8 +443,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 flex lg:flex-col items-center lg:items-end justify-between gap-4">
-                <div className="bg-dark-surface-container border border-dark-outline-variant rounded-md p-5 w-full max-w-xs flex flex-col gap-3">
+              <div className="lg:col-span-4 flex lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div className="bg-dark-surface-container border border-dark-outline-variant rounded-md p-4 w-full max-w-xs flex flex-col gap-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-label text-label-sm text-champagne-gold tabular-nums">
                       0{heroIndex + 1} / 03
@@ -489,7 +492,7 @@ export default function Home() {
           aria-label="Core value highlights"
           className="bg-light-surface-container-low border-b border-light-outline-variant"
         >
-          <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="flex flex-col gap-2">
               <span className="material-symbols-outlined text-emblem-green text-headline-md" aria-hidden="true">
                 handshake
@@ -538,8 +541,8 @@ export default function Home() {
         </section>
 
         {/* About C.M. Raja & RK Builder */}
-        <section id="about" className="py-section-md lg:py-section-lg bg-light-surface">
-          <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section id="about" className="py-12 lg:py-16 bg-light-surface">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
               <div className="relative rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
                 <img
@@ -561,7 +564,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="lg:col-span-7 flex flex-col gap-5">
               <span className="font-label text-label-sm text-light-primary">
                 ABOUT RK BUILDER
               </span>
@@ -608,10 +611,10 @@ export default function Home() {
         {/* Services & Featured Portfolio */}
         <section
           id="services"
-          className="py-section-md lg:py-section-lg bg-light-surface-container-low border-y border-light-outline-variant"
+          className="py-12 lg:py-16 bg-light-surface-container-low border-y border-light-outline-variant"
         >
-          <div className="max-w-7xl mx-auto px-6 flex flex-col gap-16">
-            <div className="flex flex-col gap-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-12">
+            <div className="flex flex-col gap-6">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="max-w-2xl flex flex-col gap-2">
                   <span className="font-label text-label-sm text-light-primary">
@@ -724,7 +727,7 @@ export default function Home() {
             </div>
 
             {/* Featured Projects & Property Grid */}
-            <div id="projects" className="flex flex-col gap-8 pt-6 border-t border-light-outline-variant">
+            <div id="projects" className="flex flex-col gap-6 pt-6 border-t border-light-outline-variant">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="max-w-2xl flex flex-col gap-2">
                   <span className="font-label text-label-sm text-light-primary">
@@ -793,8 +796,8 @@ export default function Home() {
         </section>
 
         {/* Latest Site Updates (Top 5 + More Archive) */}
-        <section id="latest-updates" className="py-section-md lg:py-section-lg bg-light-surface">
-          <div className="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+        <section id="latest-updates" className="py-12 lg:py-16 bg-light-surface">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <p className="font-label text-label-sm text-emblem-green">
@@ -938,9 +941,9 @@ export default function Home() {
         </section>
 
         {/* Contact & Direct WhatsApp Enquiry */}
-        <section id="contact" className="py-section-md lg:py-section-lg bg-obsidian text-warm-ivory">
-          <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5 flex flex-col gap-6">
+        <section id="contact" className="py-12 lg:py-16 bg-obsidian text-warm-ivory">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-5 flex flex-col gap-5">
               <span className="font-label text-label-sm text-champagne-gold">
                 DIRECT CONSULTATION
               </span>
@@ -999,7 +1002,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-8">
+            <div className="lg:col-span-7 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 sm:p-8">
               <h3 className="font-headline text-headline-md text-warm-ivory">
                 Request a Project Quote or Site Visit
               </h3>
@@ -1115,7 +1118,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-outline-variant">
-        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between gap-6">
           <div>
             <p className="font-headline text-headline-sm text-warm-ivory">
               RK BUILDER
