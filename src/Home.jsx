@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase, OWNER_WHATSAPP } from "./supabaseclient";
 
 const PHONE1 = "919361162888";
-const PHONE2 = "918248328996";
+const PHONE2 = "919940307080";
 const ENQUIRY_WA = OWNER_WHATSAPP || "919940307080";
 
 const WHATSAPP_QUOTE =
@@ -82,27 +82,27 @@ const NAV_LINKS = [
   {
     href: "#home",
     label: "Home",
-    textClass: "text-champagne-gold hover:text-warm-ivory hover:bg-champagne-gold/20 active:scale-95",
+    textClass: "text-champagne-gold hover:text-obsidian hover:bg-champagne-gold active:scale-95",
   },
   {
     href: "#about",
     label: "About",
-    textClass: "text-warm-ivory hover:text-champagne-gold hover:bg-dark-surface-container active:scale-95",
+    textClass: "text-warm-ivory hover:text-champagne-gold hover:bg-champagne-gold/15 active:scale-95",
   },
   {
     href: "#services",
     label: "Services",
-    textClass: "text-emerald-300 hover:text-obsidian hover:bg-emerald-300 active:scale-95",
+    textClass: "text-warm-ivory hover:text-champagne-gold hover:bg-champagne-gold/15 active:scale-95",
   },
   {
     href: "#projects",
     label: "Projects",
-    textClass: "text-amber-300 hover:text-obsidian hover:bg-amber-300 active:scale-95",
+    textClass: "text-warm-ivory hover:text-champagne-gold hover:bg-champagne-gold/15 active:scale-95",
   },
   {
     href: "#latest-updates",
     label: "Updates",
-    textClass: "text-orange-300 hover:text-obsidian hover:bg-orange-300 active:scale-95",
+    textClass: "text-warm-ivory hover:text-champagne-gold hover:bg-champagne-gold/15 active:scale-95",
   },
   {
     href: "#contact",
@@ -275,8 +275,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold selection:text-obsidian">
-      {/* Single-Row Top Bar + Always-Visible Mobile Nav Strip */}
-      <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-champagne-gold/30 text-warm-ivory shadow-md">
+      {/* Single-Row Top Bar + Always-Visible Theme-Matched Mobile Nav Strip */}
+      <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur border-b border-champagne-gold/35 text-warm-ivory shadow-md">
         <div className="max-w-7xl mx-auto px-2.5 sm:px-6 min-h-12 sm:h-16 py-1 sm:py-0 flex items-center justify-between gap-1.5 sm:gap-4">
           <a href="#home" className="group flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container flex items-center justify-center border border-champagne-gold/75 group-hover:border-champagne-gold group-hover:scale-105 transition-all shrink-0">
@@ -286,7 +286,7 @@ export default function Home() {
               <span className="font-headline text-[11px] sm:text-base text-champagne-gold group-hover:text-amber-300 block whitespace-nowrap transition-colors">
                 RK BUILDER
               </span>
-              <span className="font-label text-[8px] sm:text-[10px] text-emerald-300 group-hover:text-amber-200 block whitespace-nowrap transition-colors">
+              <span className="font-label text-[8px] sm:text-[10px] text-champagne-gold/90 group-hover:text-amber-300 block whitespace-nowrap transition-colors">
                 MNT,CHENNAI-CM.RAJA
               </span>
             </div>
@@ -321,12 +321,12 @@ export default function Home() {
 
             <a
               href={`tel:+${PHONE2}`}
-              className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant hover:border-champagne-gold font-label text-xs text-warm-ivory hover:text-champagne-gold tabular-nums whitespace-nowrap transition-colors"
+              className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-champagne-gold/40 hover:border-champagne-gold font-label text-xs text-champagne-gold hover:text-amber-300 tabular-nums whitespace-nowrap transition-colors"
             >
               <span className="material-symbols-outlined text-[14px] text-champagne-gold" aria-hidden="true">
                 call
               </span>
-              <span>8248328996</span>
+              <span>9940307080</span>
             </a>
 
             <a
@@ -353,16 +353,16 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Always-Visible Mobile Navigation Links Row */}
+        {/* Always-Visible Theme-Matched Mobile Navigation Links Row */}
         <nav
           aria-label="Mobile section navigation"
-          className="lg:hidden border-t border-champagne-gold/20 bg-dark-surface-container-low px-2 py-1 flex items-center justify-between gap-1 overflow-x-auto"
+          className="lg:hidden border-t border-champagne-gold/30 bg-obsidian px-2 py-1.5 flex items-center justify-between gap-1 overflow-x-auto"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`px-2 py-0.5 rounded-sm font-label text-[11px] hover:-translate-y-0.5 whitespace-nowrap transition-all ${item.textClass}`}
+              className={`px-2 py-0.5 rounded-sm font-label text-[11px] font-medium hover:-translate-y-0.5 whitespace-nowrap transition-all ${item.textClass}`}
             >
               {item.label}
             </a>
@@ -495,7 +495,7 @@ export default function Home() {
                   </span>
                   <div>
                     <p className="font-label text-sm sm:text-base font-semibold text-orange-300 tabular-nums">
-                      9361162888 / 8248328996
+                      9361162888 / 9940307080
                     </p>
                     <p className="font-body text-xs sm:text-sm text-warm-ivory/95">
                       Direct site supervision by C.M. Raja
@@ -1154,7 +1154,7 @@ export default function Home() {
             </div>
           </div>
           <div className="font-body text-body-sm text-dark-on-surface-variant md:text-right tabular-nums">
-            <p>+91 93611 62888 · +91 82483 28996</p>
+            <p>+91 93611 62888 · +91 99403 07080</p>
             <p className="mt-1">© 2026 RK Builder MNT. All rights reserved.</p>
           </div>
         </div>
