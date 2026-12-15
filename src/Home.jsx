@@ -980,20 +980,20 @@ export default function Home() {
               ].map((contactItem) => (
                 <div
                   key={contactItem.phone}
-                  className="p-5 rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-wrap items-center justify-between gap-4"
+                  className="p-4 sm:p-5 rounded-md bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-2 sm:gap-4"
                 >
-                  <div>
-                    <p className="font-label text-label-sm text-champagne-gold">
+                  <div className="min-w-0">
+                    <p className="font-label text-[10px] sm:text-label-sm text-champagne-gold truncate">
                       {contactItem.label}
                     </p>
-                    <p className="font-headline text-headline-sm text-warm-ivory tabular-nums mt-0.5">
+                    <p className="font-headline text-base sm:text-headline-sm text-warm-ivory tabular-nums mt-0.5 whitespace-nowrap">
                       +91 {contactItem.phone.slice(2)}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <a
                       href={`tel:+${contactItem.phone}`}
-                      className="px-4 py-2 rounded-sm border border-dark-outline text-warm-ivory font-label text-label-sm hover:border-champagne-gold"
+                      className="px-3 sm:px-4 py-2 rounded-sm border border-dark-outline text-warm-ivory font-label text-xs sm:text-label-sm hover:border-champagne-gold whitespace-nowrap"
                     >
                       Call
                     </a>
@@ -1001,7 +1001,7 @@ export default function Home() {
                       href={buildWhatsAppUrl(contactItem.phone)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-sm bg-emblem-green text-on-success font-label text-label-sm hover:opacity-90"
+                      className="px-3 sm:px-4 py-2 rounded-sm bg-emblem-green text-on-success font-label text-xs sm:text-label-sm hover:opacity-90 whitespace-nowrap"
                     >
                       WhatsApp
                     </a>
